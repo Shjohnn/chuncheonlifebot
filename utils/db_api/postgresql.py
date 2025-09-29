@@ -1,11 +1,23 @@
 from typing import Union
-
+import os
 import asyncpg
 from asyncpg import Connection
 from asyncpg.pool import Pool
-
+from typing import Union
 from data import config
-
+from dotenv import load_dotenv
+load_dotenv()
+# class Database:
+#     def __init__(self):
+#         self.pool: Union[Pool, None] = None
+#
+#     async def create(self):
+#         self.pool = await asyncpg.create_pool(
+#             user=config.DB_USER,
+#             password=config.DB_PASS,
+#             host=config.DB_HOST,
+#             database=config.DB_NAME,
+#         )
 
 class Database:
     def __init__(self):
@@ -13,12 +25,12 @@ class Database:
 
     async def create(self):
         self.pool = await asyncpg.create_pool(
-            user=config.DB_USER,
-            password=config.DB_PASS,
-            host=config.DB_HOST,
-            database=config.DB_NAME,
+            user=os.getenv("DB_USER"),
+            password=os.getenv("DB_PASS"),
+            host=os.getenv("DB_HOST"),
+            port=os.getenv("DB_PORT"),          # qo‘shdik
+            database=os.getenv("DB_NAME"),
         )
-
     async def execute(
             self,
             command,
